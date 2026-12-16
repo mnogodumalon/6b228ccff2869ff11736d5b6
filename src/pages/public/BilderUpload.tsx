@@ -3,7 +3,6 @@ import { PublicShell } from '@/components/PublicShell';
 import { Button } from '@/components/ui/button';
 import { Bound } from '@/components/blocks/Bound';
 import { FieldErrorSummary } from '@/components/blocks/FieldErrorSummary';
-import { QrCode, encodeQr } from '@/components/widgets/QrCode';
 import { tx } from '@/i18n';
 import { useStepForm, useJourneySubmit } from '@/lib/journey';
 import { createPublicPort } from '@/lib/journey/publicPort';
@@ -14,59 +13,9 @@ import {
 
 const SLUG = 'bilder-upload';
 
-function downloadQrPng(value: string) {
-  const m = encodeQr(value);
-  const margin = 4;
-  const px = 12;
-  const dim = m.length + margin * 2;
-  const canvas = document.createElement('canvas');
-  canvas.width = dim * px;
-  canvas.height = dim * px;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  ctx.fillStyle = '#ffffff';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = '#000000';
-  m.forEach((row, y) => row.forEach((dark, x) => {
-    if (dark) ctx.fillRect((x + margin) * px, (y + margin) * px, px, px);
-  }));
-  canvas.toBlob(blob => {
-    if (!blob) return;
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'bilder-upload-qr.png';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
-  }, 'image/png');
-}
-
-function QrSection() {
-  const url = typeof window !== 'undefined' ? window.location.href : '';
-  let canDownload = true;
-  try { encodeQr(url); } catch { canDownload = false; }
-  return (
-    <section className="mt-8 border-t pt-6 text-center">
-      <h2 className="text-lg font-semibold">{tx('Diese Seite teilen')}</h2>
-      <p className="mt-1 text-sm text-muted-foreground">{tx('Scanne den QR-Code, um die Upload-Seite auf einem anderen Gerät zu öffnen.')}</p>
-      <div className="mx-auto mt-4 w-48 max-w-full overflow-hidden rounded-xl border bg-white p-1">
-        <QrCode value={url} title={tx('QR-Code zu dieser Seite')} />
-      </div>
-      {canDownload && (
-        <Button type="button" variant="outline" className="mt-4 min-h-11" onClick={() => downloadQrPng(url)}>
-          
-          {tx('QR-Code als PNG herunterladen')}
-        </Button>
-      )}
-    </section>
-  );
-}
-
 function UploadForm({ cfg, page }: { cfg: PublicPagesConfig; page: PublicPageConfig }) {
   const port = useMemo(() => createPublicPort(cfg, page), [cfg, page]);
-  const f = useStepForm('bilder', { fields: ['bild_datei', 'beschreibung', 'ort', 'aufnahmedatum'], autoComplete: true });
+  const f = useStepForm('bilder', { fields: ['bild_datei', 'bild_kennung', 'beschreibung', 'ort', 'aufnahmedatum'], autoComplete: true });
   const submit = useJourneySubmit(
     port,
     [{ key: 'bild', entity: 'bilder', form: f, primary: true }],
@@ -97,7 +46,6 @@ function UploadForm({ cfg, page }: { cfg: PublicPagesConfig; page: PublicPageCon
             {tx('Weiteres Bild hochladen')}
           </Button>
         </div>
-        <QrSection />
       </PublicShell>
     );
   }
@@ -114,6 +62,7 @@ function UploadForm({ cfg, page }: { cfg: PublicPagesConfig; page: PublicPageCon
             </div>
           )}
         </div>
+        <Bound form={f} name="bild_kennung" label={tx('Eindeutiger Identifikator')} />
         <Bound form={f} name="beschreibung" label={tx('Beschreibung')} hint={tx('Optional')} />
         <Bound form={f} name="ort" label={tx('Ort')} hint={tx('Optional')} />
         <Bound form={f} name="aufnahmedatum" label={tx('Datum')} hint={tx('Optional')} />
@@ -128,7 +77,6 @@ function UploadForm({ cfg, page }: { cfg: PublicPagesConfig; page: PublicPageCon
           {submit.submitting ? tx('Wird hochgeladen …') : tx('Bild hochladen')}
         </Button>
       </form>
-      <QrSection />
     </PublicShell>
   );
 }

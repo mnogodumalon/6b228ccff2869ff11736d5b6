@@ -11,6 +11,7 @@
           "op": "create",
           "fields": [
             "bild_datei",
+            "bild_kennung",
             "beschreibung",
             "ort",
             "aufnahmedatum"
