@@ -22,6 +22,9 @@ const AppMap = lazy(() => import('@/pages/AppMap'));
 const ToolsPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.ToolsPage })));
 const FilesPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.FilesPage })));
 // <custom:imports>
+const IntentBildHerunterladenPage = lazy(() => import('@/pages/intents/BildHerunterladenPage'));
+import { DashboardSkeleton } from '@/components/DashboardStates';
+const IntentBilderErfassenPage = lazy(() => import('@/pages/intents/BilderErfassenPage'));
 // </custom:imports>
 
 // Lazy: public pages live outside <Layout> and only load on /#/public/:slug —
@@ -118,6 +121,8 @@ export default function App() {
                 {/* the list page only led to the admin page; old links land there */}
                 <Route path="oeffentliche-seiten" element={<Navigate to="/verwaltung/oeffentliche-seiten" replace />} />
                 {/* <custom:routes> */}
+                <Route path="intents/bild-herunterladen" element={<Suspense fallback={<DashboardSkeleton />}><IntentBildHerunterladenPage /></Suspense>} />
+                <Route path="intents/bilder-erfassen" element={<Suspense fallback={<DashboardSkeleton />}><IntentBilderErfassenPage /></Suspense>} />
                 {/* </custom:routes> */}
                 {/* An unknown hash (a bookmark from before a rebuild renamed the
                     flows, a mistyped link) must not be a blank page. */}

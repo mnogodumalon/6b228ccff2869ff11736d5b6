@@ -31,6 +31,8 @@ export type MessageFieldKey<E extends EntityKey> = E extends keyof MessageFields
 
 export const REQUIRED_MESSAGES: { [E in EntityKey]?: Partial<Record<MessageFieldKey<E>, string>> } = {
   // <custom:messages>
+  bilder: { bild_datei: "Bitte ein Bild hochladen.", bild_kennung: "Bitte einen eindeutigen Identifikator vergeben." },
+  downloads: { bild: "Bitte ein Bild auswählen.", person_vorname: "Bitte den Vornamen eingeben.", person_nachname: "Bitte den Nachnamen eingeben.", download_zeitpunkt: "Bitte den Zeitpunkt des Downloads angeben." },
   // </custom:messages>
 };
 

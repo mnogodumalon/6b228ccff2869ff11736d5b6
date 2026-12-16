@@ -20,6 +20,7 @@
 import type { ComponentType } from 'react';
 
 // <custom:intent-imports>
+import { IconDownload, IconCameraPlus } from '@tabler/icons-react';
 // </custom:intent-imports>
 
 export interface IntentLink {
@@ -42,6 +43,8 @@ export interface IntentLink {
 
 export const INTENTS: IntentLink[] = [
   // <custom:intents>
+  { path: '/intents/bild-herunterladen', label: { de: 'Bild herunterladen', en: 'Download image' }, icon: IconDownload, description: 'Ein Bild auswählen, den Namen angeben und den Download dabei festhalten: wer, wann, welches Bild.' },
+  { path: '/intents/bilder-erfassen', label: { de: 'Bilder erfassen', en: 'Add images' }, icon: IconCameraPlus, description: 'Ein oder mehrere Bilder (Handy-Foto oder aus der Fotomediathek) in einem Zug mit eindeutigem Identifikator und optionalen Angaben anlegen.' },
   // </custom:intents>
 ];
 
@@ -52,7 +55,7 @@ export const INTENTS: IntentLink[] = [
  * purpose — a scaffold update resets it to false (self-healing if Phase 2
  * never ran).
  */
-export const INTENTS_PENDING = true;
+export const INTENTS_PENDING = false;
 
 /**
  * When the Phase-1 bundle was deployed (ISO, set by the service together with
