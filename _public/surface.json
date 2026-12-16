@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "slug": "bilder-upload",
+      "component": "BilderUpload",
+      "title": "Bild hochladen",
+      "endpoints": [
+        {
+          "entity": "bilder",
+          "op": "create",
+          "fields": [
+            "bild_datei",
+            "beschreibung",
+            "ort",
+            "aufnahmedatum"
+          ]
+        }
+      ]
+    }
+  ]
+}

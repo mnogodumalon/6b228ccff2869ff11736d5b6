@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "flows": [
+    {
+      "path": "/intents/bild-herunterladen",
+      "label": "Bild herunterladen",
+      "description": "Ein Bild auswählen, den Namen angeben und den Download dabei festhalten: wer, wann, welches Bild.",
+      "file": "src/pages/intents/BildHerunterladenPage.tsx",
+      "summary": "/**\n * Bild herunterladen — 3-Schritt-Wizard.\n * Steps: 1) Bild wählen → 2) Name der Person → 3) Prüfen & Download festhalten.\n * Reads: bilder. Writes: downloads (Zeitpunkt wird vom Ablauf gesetzt).\n * Composes: IntentWizardShell, EntitySelectStep, Bound, StepNav, SummaryStep, SuccessStep.\n */",
+      "components": [
+        "Bound",
+        "EntitySelectStep",
+        "IntentWizardShell",
+        "StepNav",
+        "SuccessStep",
+        "SummaryStep",
+        "WizardStep"
+      ],
+      "writes": []
+    },
+    {
+      "path": "/intents/bilder-erfassen",
+      "label": "Bilder erfassen",
+      "description": "Ein oder mehrere Bilder (Handy-Foto oder aus der Fotomediathek) in einem Zug mit eindeutigem Identifikator und optionalen Angaben anlegen.",
+      "file": "src/pages/intents/BilderErfassenPage.tsx",
+      "summary": "/**\n * Bilder erfassen — 2-Schritt-Wizard für mehrere Bilder in einem Zug.\n * Steps: 1) Bilder aufnehmen / wählen, Identifikator vergeben, optional Beschreibung, Ort, Datum → 2) Prüfen & speichern.\n * Reads: bilder (Eindeutigkeitsprüfung des Identifikators). Writes: bilder (ein Datensatz je Eintrag, über flow.submit).\n * Composes: IntentWizardShell, ListEntries, Bound, StepNav, SummaryStep, SuccessStep.\n */",
+      "components": [
+        "Bound",
+        "IntentWizardShell",
+        "ListEntries",
+        "StepNav",
+        "SuccessStep",
+        "SummaryStep",
+        "WizardStep"
+      ],
+      "writes": []
+    }
+  ],
+  "unregistered_pages": []
+}

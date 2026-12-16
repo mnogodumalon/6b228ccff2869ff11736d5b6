@@ -52,7 +52,7 @@ There is NO `@/config/appIds`, no `@/config/lookupOptions` and no
 createRecordUrl from the service. Note the lowercase `l` in the service path.
 
 - Bilder (bilder): bild_datei!^[file] "Bild", bild_kennung!^[string/text] "Eindeutiger Identifikator", beschreibung^[string/textarea], ort^[string/text], aufnahmedatum^[date/date] "Datum"
-  ≡ 3 records at build time
+  ≡ 4 records at build time
   ⚙ getBilder() · getBilderEntry(id) · createBilderEntry(fields) · updateBilderEntry(id, fields) · deleteBilderEntry(id) · queryBilder({ filter, orderby, limit, offset, fields }) · countBilder(filter?)
 - Downloads (downloads): bild!^[applookup/select] "Heruntergeladenes Bild", person_vorname!^[string/text] "Vorname", person_nachname!^[string/text] "Nachname", download_zeitpunkt!^[date/datetimeminute] "Zeitpunkt des Downloads"
   ≡ 3 records at build time
