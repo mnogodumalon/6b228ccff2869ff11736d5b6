@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { IconDownload, IconPhotoPlus, IconPhoto, IconSearch, IconMapPin, IconFileDescription } from '@tabler/icons-react';
+import { IconDownload, IconPhotoPlus, IconPhoto, IconSearch, IconMapPin, IconFileDescription, IconExternalLink } from '@tabler/icons-react';
 import type { DashboardData } from '@/hooks/useDashboardData';
 import { useEntityCrud } from '@/components/EntityCrud';
 import { DashboardGrid } from '@/components/DashboardGrid';
@@ -207,14 +207,29 @@ export default function DashboardOverview({ data }: { data: DashboardData }) {
                     </div>
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {items.map(b => (
-                        <button
-                          key={b.record_id}
-                          type="button"
-                          onClick={() => crud.bilder.openDetail(b)}
-                          className="max-w-full truncate rounded-full border border-border bg-background px-2.5 py-1 text-xs hover:bg-muted"
-                        >
-                          {b.fields.bild_kennung ?? '—'}
-                        </button>
+                        <span key={b.record_id} className="inline-flex max-w-full items-center gap-2 rounded-lg border border-border bg-background text-xs overflow-hidden pr-2.5">
+                          <a
+                            href={b.fields.bild_datei || undefined}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label={tx('Bild öffnen')}
+                            title={tx('Bild öffnen')}
+                            className="h-10 w-10 shrink-0 bg-muted flex items-center justify-center text-muted-foreground overflow-hidden"
+                          >
+                            {b.fields.bild_datei ? (
+                              <img src={b.fields.bild_datei} alt={b.fields.bild_kennung ?? ''} loading="lazy" className="h-full w-full object-cover" />
+                            ) : (
+                              <IconPhoto size={18} />
+                            )}
+                          </a>
+                          <button
+                            type="button"
+                            onClick={() => crud.bilder.openDetail(b)}
+                            className="min-w-0 truncate py-2 hover:underline"
+                          >
+                            {b.fields.bild_kennung ?? '—'}
+                          </button>
+                        </span>
                       ))}
                     </div>
                   </li>
