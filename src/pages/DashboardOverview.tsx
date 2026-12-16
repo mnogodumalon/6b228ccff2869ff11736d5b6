@@ -35,6 +35,15 @@ export default function DashboardOverview({ data }: { data: DashboardData }) {
   const ohneBeschreibung = useMemo(() => sortedBilder.filter(b => !b.fields.beschreibung?.trim()), [sortedBilder]);
   const ohneOrt = useMemo(() => sortedBilder.filter(b => !b.fields.ort?.trim()), [sortedBilder]);
 
+  const nachOrt = useMemo(() => {
+    const map = new Map<string, typeof sortedBilder>();
+    for (const b of sortedBilder) {
+      const ort = b.fields.ort?.trim() ?? '';
+      map.set(ort, [...(map.get(ort) ?? []), b]);
+    }
+    return [...map.entries()].sort((a, b) => (a[0] === '' ? 1 : b[0] === '' ? -1 : a[0].localeCompare(b[0])));
+  }, [sortedBilder]);
+
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
     return sortedBilder.filter(b => {
@@ -186,6 +195,32 @@ export default function DashboardOverview({ data }: { data: DashboardData }) {
                 action: { label: tx('Bild herunterladen'), onClick: () => { window.location.hash = '#/intents/bild-herunterladen'; } },
               }}
             />
+            <section className="rounded-2xl border border-border bg-card overflow-hidden">
+              <h2 className="font-semibold p-4 border-b border-border">{tx('Bilder nach Ort')}</h2>
+              <ul className="divide-y divide-border max-h-96 overflow-y-auto">
+                {nachOrt.map(([ort, items]) => (
+                  <li key={ort || '__none'} className="p-3 min-w-0">
+                    <div className="flex items-center gap-2 text-sm font-medium min-w-0">
+                      <IconMapPin size={16} className="shrink-0 text-muted-foreground" />
+                      <span className="truncate">{ort || tx('Ohne Ort')}</span>
+                      <span className="text-xs text-muted-foreground font-normal">({items.length})</span>
+                    </div>
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {items.map(b => (
+                        <button
+                          key={b.record_id}
+                          type="button"
+                          onClick={() => crud.bilder.openDetail(b)}
+                          className="max-w-full truncate rounded-full border border-border bg-background px-2.5 py-1 text-xs hover:bg-muted"
+                        >
+                          {b.fields.bild_kennung ?? '—'}
+                        </button>
+                      ))}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
             <WorkList
               title={tx('Bilder ohne Beschreibung')}
               max={6}

@@ -1,4 +1,19 @@
 {
   "version": 1,
-  "pages": []
+  "pages": [
+    {
+      "slug": "bilder-upload",
+      "type": "custom",
+      "entity": "bilder",
+      "title": "Bild hochladen",
+      "published": true,
+      "fields": [
+        "bild_datei",
+        "beschreibung",
+        "ort",
+        "aufnahmedatum"
+      ],
+      "policy": null
+    }
+  ]
 }
