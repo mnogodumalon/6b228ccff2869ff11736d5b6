@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Du bekommst eine Bildverwaltung: Jedes Bild wird mit Datei, eindeutigem Identifikator und optional Beschreibung, Ort und Datum gespeichert. Notizen zu einem Bild hängst du als Anhänge am Bild an. Jeder Download wird als Eintrag festgehalten: wer (Vor- und Nachname), wann und welches Bild, mit Link auf das Bild. Das Hochladen per Handy-Foto, aus der Fotomediathek oder später als ZIP sowie der Download mehrerer Bilder als ZIP werden gesondert betrachtet.",
+    "outside_users": [],
+    "roles": [
+      "Bildverwalter",
+      "Mitarbeiter, die Bilder herunterladen"
+    ],
+    "main_tasks": [
+      "Bild erfassen",
+      "Bilder durchsuchen und herunterladen",
+      "Downloads nachvollziehen"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Bildverwalter",
+        "role": "administrator",
+        "apps": [
+          "bilder",
+          "downloads"
+        ]
+      },
+      {
+        "persona": "Mitarbeiter, die Bilder herunterladen",
+        "role": "standard",
+        "apps": [
+          "bilder",
+          "downloads"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [
+    {
+      "slug": "bild-herunterladen",
+      "label": {
+        "de": "Bild herunterladen",
+        "en": "Download image"
+      },
+      "description": "Ein Bild auswählen, den Namen angeben und den Download dabei festhalten: wer, wann, welches Bild.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "downloads",
+          "op": "create",
+          "when": "always",
+          "fields": {
+            "bild": "picked",
+            "person_vorname": "user",
+            "person_nachname": "user",
+            "download_zeitpunkt": "derived:now"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `bild-herunterladen` — Bild herunterladen\nEin Bild auswählen, den Namen angeben und den Download dabei festhalten: wer, wann, welches Bild.\n\n## Your hook — import it, never rebuild what it owns\n`import { useBildHerunterladenFlow } from '@/lib/journey/flows/BildHerunterladen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick: bild), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Bild aus der Liste wählen (Vorschau, Identifikator, Ort, Datum)\n2. Vor- und Nachname der herunterladenden Person eintragen\n3. Download festhalten, der Zeitpunkt wird automatisch gesetzt\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- creates `downloads`:\n    - `bild`: from the record the user picks in this flow\n    - `person_vorname`: the user enters it (bind it through the layer: form.field/…)\n    - `person_nachname`: the user enters it (bind it through the layer: form.field/…)\n    - `download_zeitpunkt`: derived: now() — set it in the plan step, never ask\n\n## Reads\n- `bilder` columns bild_datei, bild_kennung, beschreibung, ort, aufnahmedatum\n\n## Checks BEFORE the write (block the submit with the message when they fail) — pass them as the hook's `check` option (fresh reads; return the message that refuses, or null): never call useJourneySubmit yourself\n- required_context (field=`downloads.bild`) — message: „Bitte zuerst ein Bild auswählen.“\n\n## Success page\n- shows: `downloads.bild`, `downloads.person_vorname`, `downloads.person_nachname`, `downloads.download_zeitpunkt`\n- next flows to offer: `bilder-erfassen`\n\n## Never write these — another flow or a tool owns them\n- `bilder.bild_datei` (owner: intent `bilder-erfassen`)\n- `bilder.bild_kennung` (owner: intent `bilder-erfassen`)\n- `bilder.beschreibung` (owner: intent `bilder-erfassen`)\n- `bilder.ort` (owner: intent `bilder-erfassen`)\n- `bilder.aufnahmedatum` (owner: intent `bilder-erfassen`)\n"
+    },
+    {
+      "slug": "bilder-erfassen",
+      "label": {
+        "de": "Bilder erfassen",
+        "en": "Add images"
+      },
+      "description": "Ein oder mehrere Bilder (Handy-Foto oder aus der Fotomediathek) in einem Zug mit eindeutigem Identifikator und optionalen Angaben anlegen.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "bilder",
+          "op": "create",
+          "when": "always",
+          "fields": {
+            "bild_datei": "user",
+            "bild_kennung": "user",
+            "beschreibung": "user",
+            "ort": "user",
+            "aufnahmedatum": "user"
+          },
+          "multiple": true,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `bilder-erfassen` — Bilder erfassen\nEin oder mehrere Bilder (Handy-Foto oder aus der Fotomediathek) in einem Zug mit eindeutigem Identifikator und optionalen Angaben anlegen.\n\n## Your hook — import it, never rebuild what it owns\n`import { useBilderErfassenFlow } from '@/lib/journey/flows/BilderErfassen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Mehrere Bilder aufnehmen oder aus der Fotomediathek wählen\n2. Je Bild einen eindeutigen Identifikator vergeben\n3. Optional Beschreibung, Ort und Datum ergänzen\n4. Bilder speichern\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- creates `bilder` — SEVERAL per run: `flow.lists.bilder` holds the entries (add/remove/edit), render the editor's fields inside `<ListEntries list={flow.lists.bilder}>` on their own step; the plan creates one record per entry:\n    - `bild_datei`: the user enters it (bind it through the layer: form.field/…)\n    - `bild_kennung`: the user enters it (bind it through the layer: form.field/…)\n    - `beschreibung`: the user enters it (bind it through the layer: form.field/…)\n    - `ort`: the user enters it (bind it through the layer: form.field/…)\n    - `aufnahmedatum`: the user enters it (bind it through the layer: form.field/…)\n\n## Checks BEFORE the write (block the submit with the message when they fail) — pass them as the hook's `check` option (fresh reads; return the message that refuses, or null): never call useJourneySubmit yourself\n- unique (field=`bilder.bild_kennung`) — message: „Dieser Identifikator ist schon vergeben. Bitte einen anderen wählen.“\n\n## Success page\n- shows: `bilder.bild_datei`, `bilder.bild_kennung`\n- next flows to offer: `bild-herunterladen`\n\n## Never write these — another flow or a tool owns them\n- `downloads.bild` (owner: intent `bild-herunterladen`)\n- `downloads.person_vorname` (owner: intent `bild-herunterladen`)\n- `downloads.person_nachname` (owner: intent `bild-herunterladen`)\n- `downloads.download_zeitpunkt` (owner: intent `bild-herunterladen`)\n"
+    }
+  ],
+  "public_pages": [],
+  "tools": [
+    {
+      "id": "gewaehlte-bilder-als-zip-ablegen",
+      "purpose": "Ein manuelles Werkzeug, das die gewählten Bilder zu einer ZIP-Datei bündelt und unter Dateien ablegt."
+    }
+  ],
+  "covered_by_platform": [
+    {
+      "wish": "Notizen als Attachements pro Bild",
+      "feature": "record_attachments"
+    },
+    {
+      "wish": "Bilder verwalten, durchsuchen, Beschreibung, Ort und Datum optional erfassen",
+      "feature": "record_form"
+    },
+    {
+      "wish": "Liste der Download-Vorgänge mit Link auf das Bild",
+      "feature": "list_page"
+    },
+    {
+      "wish": "Mehrere Bilder auswählen und gesammelt bearbeiten",
+      "feature": "bulk_edit"
+    }
+  ],
+  "ownership": {
+    "downloads": {
+      "bild": "intent:bild-herunterladen",
+      "person_vorname": "intent:bild-herunterladen",
+      "person_nachname": "intent:bild-herunterladen",
+      "download_zeitpunkt": "intent:bild-herunterladen"
+    },
+    "bilder": {
+      "bild_datei": "intent:bilder-erfassen",
+      "bild_kennung": "intent:bilder-erfassen",
+      "beschreibung": "intent:bilder-erfassen",
+      "ort": "intent:bilder-erfassen",
+      "aufnahmedatum": "intent:bilder-erfassen"
+    }
+  },
+  "dashboard": {
+    "focus": [
+      "Neueste Bilder mit Vorschau",
+      "Letzte Downloads: wer, wann, welches Bild",
+      "Anzahl Bilder und Downloads"
+    ],
+    "hints": [
+      "Download-Liste zeigt das Bild als Verweis",
+      "Notizen werden als Anhänge am Bild abgelegt"
+    ],
+    "views": [],
+    "writes": [],
+    "wishes": []
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "pages": {
+    "en": {
+      "Alle Bilder sind beschrieben.": "All images have descriptions.",
+      "Bild anlegen": "Create image",
+      "Bild herunterladen": "Download image",
+      "Bilder erfassen": "Capture images",
+      "Bilder ohne Beschreibung": "Images without description",
+      "Deine Bildverwaltung ist noch leer. Fotografiere oder lade das erste Bild hoch.": "Your image management is still empty. Take a photo or upload the first image.",
+      "Ergänzen": "Add",
+      "Erstes Bild erfassen": "Capture first image",
+      "Keine Angaben": "No details",
+      "Keine Bilder gefunden.": "No images found.",
+      "Letzte Downloads": "Recent downloads",
+      "Mehr anzeigen": "Show more",
+      "Neueste Bilder": "Latest images",
+      "Noch keine Bilder — lade das erste hoch.": "No images yet — upload the first one.",
+      "Noch keine Downloads — lade ein Bild herunter.": "No downloads yet — download an image.",
+      "Noch wurde kein Bild heruntergeladen — {0} warten auf dich.": "No image has been downloaded yet — {0} are waiting for you.",
+      "Ohne Beschreibung": "No description",
+      "Ohne Datum": "No date",
+      "Ohne Ort": "No location",
+      "Suche nach Kennung, Beschreibung, Ort": "Search by ID, description, location",
+      "{0} hat zuletzt „{1}“ heruntergeladen.": "{0} last downloaded \"{1}\"."
+    }
+  },
+  "v": 1
+}

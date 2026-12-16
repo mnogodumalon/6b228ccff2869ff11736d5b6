@@ -1,0 +1,20 @@
+{
+  "entities": {
+    "Bilder": {
+      "placeholders_set": 4,
+      "defaults_keys": [
+        "aufnahmedatum"
+      ],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten ohne numerische Felder oder Datumspaare, daher keine Formeln."
+    },
+    "Downloads": {
+      "placeholders_set": 4,
+      "defaults_keys": [
+        "download_zeitpunkt"
+      ],
+      "computed_keys": [],
+      "reason": "Keine Formeln, da das Formular keine numerischen Felder oder Datumspaare enthält und nur Download-Protokolldaten erfasst."
+    }
+  }
+}

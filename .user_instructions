@@ -1,0 +1,5 @@
+Baue eine Anwendung mit der ich Bilder verwalten kann.
+Es sollen Beschreibung, Orte, Datum und Notizen (als Attachements) pro Bild optional angegeben werden können.
+Die Bilder sollen als Foto am Handy erstellt, aus der Fotomediatek hochgeladen oder später als zip-Datei hochgeladen werden können.
+Bilder sollen heruntergeladen und lokal gespeichert werden können. Jeder Download soll automatisch festgehalten werden (wer hat wann welches Bild (identifiziert durch einen eindeutigen Identifikator) heruntergeladen? In dieser Liste der Download-Vorgänge soll jeweils der Link auf das heruntergeladene Bild angegeben werden.
+Später sollen mehrere Bilder ausgewählt und als zip-Datei heruntergeladen werden können.

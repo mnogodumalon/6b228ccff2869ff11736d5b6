@@ -1,0 +1,67 @@
+import { useParams } from 'react-router-dom';
+
+/**
+ * Workbench section pages (PLAN C2): `#/werkzeuge`, `#/dateien`. The SPA is
+ * a host like the platform shell: it places the ReWe page widget next to the
+ * dock column (`la-dock`, closed until an element sends `dock:open`), nothing
+ * else. The widgets mount the Klar elements themselves (tools table, files) —
+ * those come from the embed scripts in index.html, never from this bundle.
+ *
+ * Same layout as the shell's `createSectionPage` (react-webcomponents,
+ * content-widget/src/sectionPage.ts): the dock is a full-height column flush
+ * with the header bar and the right edge. Negative margins cancel the page
+ * padding of <main> (`--la-page-vpadding`, `--la-page-hpadding`) above, right
+ * and below; it sticks at the top of the center column (the scroll container),
+ * and its height is the viewport minus the header bar (`--la-header-bar-height`,
+ * published by la-header-bar-widget).
+ */
+const APPGROUP_ID = '6b228ccff2869ff11736d5b6';
+
+function SectionLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <div data-la-section-layout="" className="flex items-stretch gap-6 min-h-full">
+      {children}
+      <la-dock
+        className="sticky self-start shrink-0"
+        style={{
+          top: 0,
+          margin: 'calc(-1 * var(--la-page-vpadding, 1.5rem)) calc(-1 * var(--la-page-hpadding, 1.5rem)) calc(-1 * var(--la-page-vpadding, 1.5rem)) 0',
+          height: 'calc(100dvh - var(--la-header-bar-height, 0px))',
+        }}
+      />
+    </div>
+  );
+}
+
+const PAGE_CLASS = 'block flex-1 min-w-0';
+
+/** `#/werkzeuge`, `#/werkzeuge/:appId/:identifier[/:tab]` (B6): with an identifier the widget shows the tool detail. */
+export function ToolsPage() {
+  const { appId, identifier, tab } = useParams();
+  return (
+    <SectionLayout>
+      <la-tools-page-widget
+        className={PAGE_CLASS}
+        appgroup-id={APPGROUP_ID}
+        app-id={appId}
+        identifier={identifier}
+        tab={tab}
+      />
+    </SectionLayout>
+  );
+}
+
+/** `#/dateien`, `#/dateien/:appId/:identifier` (V2): the deep link opens that file's detail (file id `<appId>:<identifier>`). */
+export function FilesPage() {
+  const { appId, identifier } = useParams();
+  return (
+    <SectionLayout>
+      <la-files-page-widget
+        className={PAGE_CLASS}
+        appgroup-id={APPGROUP_ID}
+        app-id={appId}
+        file-id={appId && identifier ? `${appId}:${identifier}` : undefined}
+      />
+    </SectionLayout>
+  );
+}

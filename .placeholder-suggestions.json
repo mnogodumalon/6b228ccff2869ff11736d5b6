@@ -1,0 +1,14 @@
+{
+  "BilderDialog.tsx": {
+    "bild_kennung": "z. B. IMG-2026-001",
+    "beschreibung": "Was ist auf dem Bild zu sehen?",
+    "ort": "z. B. Berlin, Tiergarten",
+    "aufnahmedatum": "Wann wurde es aufgenommen?"
+  },
+  "DownloadsDialog.tsx": {
+    "bild": "Welches Bild wurde geladen?",
+    "person_vorname": "z. B. Anna",
+    "person_nachname": "z. B. Müller",
+    "download_zeitpunkt": "Wann war der Download?"
+  }
+}
